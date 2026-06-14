@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMC — Clinical Research Fellowship | Dr. Hamid Fazal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f2744;
+            --navy-deep: #091a30;
+            --teal: #1a5f5a;
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --gold-pale: #faf4e6;
+            --cream: #faf8f5;
+            --warm: #f5f1ec;
+            --ink: #1a1a1a;
+            --muted: #5a5a5a;
+            --light: #8a8a8a;
+            --white: #ffffff;
+            --border: rgba(0,0,0,0.07);
+            --shadow-sm: 0 2px 12px rgba(15,39,68,0.06);
+            --shadow-md: 0 8px 40px rgba(15,39,68,0.10);
+            --shadow-lg: 0 20px 60px rgba(15,39,68,0.14);
+            --grad-dark: linear-gradient(135deg, #0f2744 0%, #1a3a52 60%, #0d3535 100%);
+            --grad-gold: linear-gradient(135deg, #c9a84c 0%, #e8d5a3 50%, #c9a84c 100%);
+            /* WV-inspired: deep forest-meets-navy */
+            --grad-hero: linear-gradient(160deg, #06111f 0%, #0a1e35 45%, #0d2b1f 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Lora', serif; font-weight: 700; letter-spacing: -0.02em; }
+        h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
+        em { font-style: italic; font-family: 'Lora', serif; }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(6,17,31,0.93);
+            backdrop-filter: blur(18px);
+            z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%; height: 68px;
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+        }
+        .nav-home {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem; font-weight: 700;
+            color: rgba(255,255,255,0.75); text-decoration: none;
+            display: flex; align-items: center; gap: 8px;
+            transition: color 0.2s;
+        }
+        .nav-home:hover { color: var(--gold); }
+        .nav-home::before { content: '←'; color: var(--gold); }
+        .nav-title {
+            font-family: 'Lora', serif;
+            font-size: 0.95rem; font-style: italic;
+            color: rgba(255,255,255,0.32); font-weight: 400;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            background: var(--grad-hero);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 9rem 5% 6rem;
+            position: relative; overflow: hidden;
+            text-align: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(26,95,90,0.10) 0%, transparent 65%);
+            top: 55%; left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        .hero-eyebrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.72rem; font-weight: 700;
+            letter-spacing: 0.25em; text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.6rem;
+            position: relative; z-index: 1;
+        }
+        .hero h1 {
+            font-size: clamp(2.1rem, 5vw, 3.7rem);
+            color: var(--white); line-height: 1.1;
+            margin-bottom: 1rem; position: relative; z-index: 1;
+        }
+        .hero h1 em {
+            color: var(--gold-light); display: block;
+            font-size: 0.54em; font-weight: 400;
+            margin-top: 0.5rem; letter-spacing: 0.02em;
+        }
+        .hero-sub {
+            font-size: 1.02rem; color: rgba(255,255,255,0.46);
+            max-width: 600px; margin: 0 auto 3.5rem;
+            font-weight: 400; position: relative; z-index: 1; line-height: 1.9;
+        }
+        .hero-stats {
+            display: flex; gap: 1px;
+            position: relative; z-index: 1;
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 14px; overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .hero-stat {
+            padding: 1.4rem 2.4rem;
+            background: rgba(255,255,255,0.03);
+            text-align: center;
+            border-right: 1px solid rgba(201,168,76,0.12);
+            transition: background 0.3s;
+        }
+        .hero-stat:last-child { border-right: none; }
+        .hero-stat:hover { background: rgba(201,168,76,0.06); }
+        .hero-stat-num {
+            display: block; font-family: 'Lora', serif;
+            font-size: 1.75rem; font-weight: 700;
+            color: var(--gold-light); line-height: 1; margin-bottom: 0.3rem;
+        }
+        .hero-stat-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.65rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.32);
+        }
+        .scroll-cue {
+            position: absolute; bottom: 2.5rem; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center;
+            gap: 6px; z-index: 1; animation: pulse 2.5s ease-in-out infinite;
+        }
+        .scroll-cue span { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.22); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; }
+        .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent); }
+        @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+        /* ── INTRO BAND ── */
+        .intro-band {
+            background: var(--navy-deep);
+            border-top: 3px solid var(--gold);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+            padding: 2.4rem 5%;
+        }
+        .intro-band-inner {
+            max-width: 860px; margin: 0 auto;
+            font-family: 'Lora', serif;
+            font-size: 1.15rem; font-style: italic;
+            color: rgba(255,255,255,0.78); line-height: 1.9;
+            text-align: center;
+        }
+        .intro-band-inner strong { font-style: normal; font-weight: 700; color: var(--gold-light); }
+
+        /* ── PAGE BODY ── */
+        .page-body { max-width: 1100px; margin: 0 auto; padding: 5rem 5%; }
+
+        .section-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.7rem; font-weight: 700;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 0.6rem; display: block;
+        }
+        .section-title { font-size: 1.85rem; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.2; }
+        .section-rule { width: 40px; height: 3px; background: var(--grad-gold); border-radius: 2px; margin-bottom: 2.5rem; }
+
+        /* ── STORY BLOCKS ── */
+        .story-block {
+            display: grid; grid-template-columns: 1fr 2fr;
+            gap: 3.5rem; margin-bottom: 5rem; align-items: start;
+        }
+        .story-block.reverse { grid-template-columns: 2fr 1fr; }
+        .story-block.reverse .story-aside { order: 2; }
+        .story-block.reverse .story-main { order: 1; }
+        .story-main p {
+            font-size: 1.02rem; color: var(--muted);
+            line-height: 1.95; margin-bottom: 1.3rem; text-align: justify;
+        }
+        .story-main p.lead {
+            font-family: 'Lora', serif; font-size: 1.12rem;
+            color: var(--ink); line-height: 1.85;
+        }
+        .story-main p:last-child { margin-bottom: 0; }
+
+        /* ── ASIDE CARDS ── */
+        .aside-card {
+            background: var(--white); border-radius: 16px;
+            padding: 1.8rem; box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border); position: sticky; top: 90px;
+        }
+        .aside-card .card-eyebrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.65rem; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 0.8rem;
+        }
+        .aside-card h4 { font-size: 1.02rem; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.35; }
+        .aside-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+        .aside-card .divider { height: 1px; background: var(--border); margin: 1.1rem 0; }
+        .aside-tag {
+            display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em;
+            text-transform: uppercase; padding: 0.2rem 0.75rem;
+            border-radius: 20px; margin: 0.2rem 0.2rem 0 0;
+        }
+        .aside-tag.teal { background: rgba(26,95,90,0.08); color: var(--teal); border: 1px solid rgba(26,95,90,0.15); }
+        .aside-tag.navy { background: rgba(15,39,68,0.07); color: var(--navy); border: 1px solid rgba(15,39,68,0.12); }
+        .aside-tag.gold { background: rgba(201,168,76,0.1); color: #7a5e1a; border: 1px solid rgba(201,168,76,0.25); }
+
+        /* ── PULLQUOTE ── */
+        .pullquote {
+            border-left: 4px solid var(--gold); padding: 1.5rem 2rem;
+            margin: 2.2rem 0; background: var(--gold-pale);
+            border-radius: 0 12px 12px 0;
+        }
+        .pullquote p {
+            font-family: 'Lora', serif; font-size: 1.12rem; font-style: italic;
+            color: var(--navy); line-height: 1.8; margin: 0;
+        }
+
+        /* ── MENTOR CARDS ── */
+        .mentors-section {
+            margin: 4rem 0;
+        }
+        .mentors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        .mentor-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .mentor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .mentor-photo {
+            width: 100%; height: 260px;
+            object-fit: cover; object-position: center top;
+            display: block;
+        }
+        .mentor-photo-placeholder {
+            width: 100%; height: 260px;
+            background: var(--grad-dark);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .mentor-photo-placeholder .initials {
+            font-family: 'Lora', serif; font-size: 3rem;
+            color: var(--gold-light); font-weight: 700;
+        }
+        .mentor-info { padding: 1.8rem; }
+        .mentor-info .mentor-eyebrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.65rem; font-weight: 700;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 0.5rem;
+        }
+        .mentor-info h4 { font-size: 1.15rem; color: var(--navy); margin-bottom: 0.4rem; }
+        .mentor-info .mentor-role { font-size: 0.84rem; color: var(--teal); font-weight: 600; margin-bottom: 0.8rem; }
+        .mentor-info p { font-size: 0.87rem; color: var(--muted); line-height: 1.72; }
+
+        /* ── DARK FEATURE BAND ── */
+        .feature-band {
+            background: var(--grad-dark);
+            border-radius: 24px; padding: 4rem;
+            margin: 4rem 0; position: relative; overflow: hidden;
+        }
+        .feature-band::before {
+            content: ''; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 45px 45px; pointer-events: none;
+        }
+        .feature-band h2 {
+            font-family: 'Lora', serif; font-size: 1.6rem; color: var(--white);
+            margin-bottom: 1rem; position: relative; z-index: 1;
+        }
+        .feature-band h2 em { color: var(--gold-light); }
+        .feature-band > p {
+            color: rgba(255,255,255,0.52); font-size: 0.98rem;
+            max-width: 700px; line-height: 1.9;
+            position: relative; z-index: 1; margin-bottom: 0;
+        }
+        .feature-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.4rem; margin-top: 2.5rem; position: relative; z-index: 1;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-top: 2px solid rgba(201,168,76,0.4);
+            border-radius: 14px; padding: 1.8rem;
+        }
+        .feature-card .icon { font-size: 1.5rem; margin-bottom: 10px; display: block; }
+        .feature-card h4 { font-family: 'Lora', serif; font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+        .feature-card p { font-size: 0.84rem; color: rgba(255,255,255,0.52); line-height: 1.7; }
+
+        /* ── PUBLICATION HIGHLIGHT ── */
+        .publication-block {
+            background: var(--white);
+            border-radius: 20px; padding: 3rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            margin: 4rem 0;
+            border-left: 6px solid var(--gold);
+            position: relative; overflow: hidden;
+        }
+        .publication-block::after {
+            content: '📄';
+            position: absolute; right: 2.5rem; top: 2.5rem;
+            font-size: 3rem; opacity: 0.08;
+        }
+        .pub-eyebrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 0.8rem;
+        }
+        .publication-block h3 { font-size: 1.5rem; color: var(--navy); margin-bottom: 1rem; }
+        .publication-block p { font-size: 0.97rem; color: var(--muted); line-height: 1.85; margin-bottom: 1rem; }
+        .publication-block p:last-child { margin-bottom: 0; }
+        .journal-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--gold-pale); border: 1px solid rgba(201,168,76,0.3);
+            padding: 0.6rem 1.2rem; border-radius: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.82rem; font-weight: 700; color: #7a5e1a;
+            margin-top: 0.5rem;
+        }
+
+        /* ── SKILLS SECTION ── */
+        .skills-section {
+            background: var(--warm); border-radius: 20px;
+            padding: 3.5rem; margin: 4rem 0; border-left: 5px solid var(--teal);
+        }
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.2rem; margin-top: 2.5rem;
+        }
+        .skill-card {
+            background: var(--white); border-radius: 14px;
+            padding: 1.6rem; border-top: 3px solid var(--gold);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .skill-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .skill-card h4 { font-size: 0.9rem; color: var(--navy); margin-bottom: 0.5rem; }
+        .skill-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+        /* ── LEGACY BAND ── */
+        .legacy-band {
+            background: var(--navy); border-radius: 20px;
+            padding: 4rem; margin: 4rem 0; text-align: center;
+            position: relative; overflow: hidden; box-shadow: var(--shadow-lg);
+        }
+        .legacy-band::before {
+            content: ''; position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 65%);
+            top: 50%; left: 50%; transform: translate(-50%,-50%);
+        }
+        .legacy-band .section-label { margin-bottom: 8px; }
+        .legacy-band h3 { font-size: 1.7rem; color: var(--white); margin-bottom: 1.2rem; position: relative; z-index: 1; }
+        .legacy-band h3 em { color: var(--gold-light); }
+        .legacy-band p { font-size: 0.97rem; color: rgba(255,255,255,0.62); line-height: 1.9; max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+        .legacy-band p strong { color: var(--gold-light); font-weight: 600; }
+
+        /* ── BRIDGE ── */
+        .bridge-band {
+            background: var(--white); border-radius: 20px;
+            padding: 3.5rem; margin: 4rem 0;
+            border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+            border-left: 5px solid var(--gold);
+        }
+        .bridge-band p { font-size: 1.02rem; color: var(--muted); line-height: 1.95; margin-top: 1.5rem; text-align: justify; }
+
+        /* ── PORTFOLIO NAV ── */
+        .portfolio-nav { background: var(--navy-deep); padding: 56px 24px; text-align: center; }
+        .portfolio-nav .nav-eyebrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.68rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+        }
+        .portfolio-nav h3 { font-family: 'Lora', serif; font-size: 1.4rem; color: rgba(255,255,255,0.9); margin-bottom: 8px; font-weight: 600; }
+        .portfolio-nav p { font-size: 0.88rem; color: rgba(255,255,255,0.36); margin-bottom: 32px; }
+        .pill-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+        .pill-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.82rem; font-weight: 600;
+            padding: 10px 22px; border-radius: 30px;
+            text-decoration: none; transition: all 0.25s ease; letter-spacing: 0.02em;
+        }
+        .pill-link.gold-fill { background: var(--gold); color: var(--ink); border: 2px solid var(--gold); }
+        .pill-link.gold-fill:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
+        .pill-link.outline { background: transparent; color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.18); }
+        .pill-link.outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: rgba(3,7,15,0.98);
+            text-align: center; padding: 20px;
+            color: rgba(255,255,255,0.22);
+            font-size: 0.75rem; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.06em;
+        }
+        footer a { color: var(--gold); text-decoration: none; }
+
+        /* ── FADE ── */
+        .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+        .fade-up.visible { opacity: 1; transform: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .story-block, .story-block.reverse { grid-template-columns: 1fr; }
+            .story-block.reverse .story-aside, .story-block.reverse .story-main { order: unset; }
+            .aside-card { position: static; }
+            .mentors-grid { grid-template-columns: 1fr; }
+            .hero-stats { flex-direction: column; border-radius: 12px; }
+            .hero-stat { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.12); }
+            .hero-stat:last-child { border-bottom: none; }
+            .feature-band, .skills-section, .bridge-band, .legacy-band { padding: 2.5rem 1.8rem; }
+            .publication-block { padding: 2rem; }
+            .page-body { padding: 3.5rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="https://hamidfazal.github.io/" class="nav-home">Dr. Hamid Fazal</a>
+    <span class="nav-title">CAMC — Charleston, West Virginia · 2002–2003</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <p class="hero-eyebrow">American Chapter · Part II · West Virginia, USA</p>
+    <h1>
+        A Year That Changed<br/>Everything
+        <em>Charleston Area Medical Center · CAMC Institute for Academic Medicine · 2002–2003</em>
+    </h1>
+    <p class="hero-sub">
+        A young International Medical Graduate travels to West Virginia with a dream — and finds something rarer than a residency: a mentor, a method, and a publication in the American Journal of Cardiology.
+    </p>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <span class="hero-stat-num">2002–03</span>
+            <span class="hero-stat-label">Fellowship Year</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num">CAMC</span>
+            <span class="hero-stat-label">Charleston, West Virginia</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num">FDA</span>
+            <span class="hero-stat-label">Drug & Device Trials</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num">AJC</span>
+            <span class="hero-stat-label">Published · Am. J. Cardiology</span>
+        </div>
+    </div>
+    <div class="scroll-cue">
+        <span>Read the story</span>
+        <div class="scroll-line"></div>
+    </div>
+</div>
+
+<!-- INTRO BAND -->
+<div class="intro-band">
+    <p class="intro-band-inner">
+        In June 2002, I arrived in Charleston, West Virginia as an International Medical Graduate with a visitor visa, no salary, and an enormous amount to learn. What followed — under the mentorship of <strong>Dr. B. Daniel Lucas Jr., Pharm.D.</strong> — became one of the most formative years of my professional life, culminating in peer-reviewed publications in <strong>American medical journals</strong> and a foundation in clinical research methodology that has never left me.
+    </p>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+    <!-- ARRIVAL -->
+    <div class="story-block fade-up">
+        <div class="story-aside">
+            <div class="aside-card">
+                <p class="card-eyebrow">The Institution</p>
+                <h4>Charleston Area Medical Center & CAMC Institute for Academic Medicine</h4>
+                <p>An active centre for clinical research including FDA-regulated drug and medical device trials, CAMC combined the operational scale of a major regional hospital with a genuine academic research culture — rare outside major metropolitan teaching centres.</p>
+                <div class="divider"></div>
+                <span class="aside-tag navy">Charleston, West Virginia</span>
+                <span class="aside-tag gold">FDA-Regulated Research</span>
+                <span class="aside-tag teal">Academic Medicine</span>
+            </div>
+        </div>
+        <div class="story-main">
+            <span class="section-label">June 2002 · Charleston, West Virginia</span>
+            <h2 class="section-title">An IMG Arrives in <em>West Virginia</em></h2>
+            <div class="section-rule"></div>
+            <p class="lead">
+                The journey to Charleston was driven by a dream that many International Medical Graduates share: to see American medicine from the inside, to understand how it works, and to earn the right to practice it.
+            </p>
+            <p>
+                I arrived on a visitor visa — which meant no salary, no formal position, and no institutional safety net. What I had was an introduction to Dr. B. Daniel Lucas Jr. at the CAMC Institute for Academic Medicine, and the willingness to work harder than I ever had before. Dr. Lucas, with characteristic generosity, welcomed me into his research environment and gave me something more valuable than a paycheck: access, mentorship, and the chance to learn how evidence-based medicine is actually made.
+            </p>
+            <p>
+                CAMC was not a peripheral community hospital. It was an active centre for clinical research — including FDA-regulated pharmaceutical drug and medical device trials — operating with the rigour and infrastructure of a major academic medical institution. Stepping into that environment as a volunteer from Pakistan required humility and adaptability in equal measure. Both served me well.
+            </p>
+        </div>
+    </div>
+
+    <!-- MENTORS -->
+    <div class="mentors-section fade-up">
+        <span class="section-label">The People Who Shaped This Chapter</span>
+        <h2 class="section-title">Mentors Who <em>Made the Difference</em></h2>
+        <div class="section-rule"></div>
+        <div class="mentors-grid">
+
+            <div class="mentor-card">
+                <img
+                    src="https://i.ibb.co/j953gMQt/53476.jpg"
+                    alt="Dr. B. Daniel Lucas Jr."
+                    class="mentor-photo"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <div class="mentor-photo-placeholder" style="display:none;">
+                    <span class="initials">DL</span>
+                </div>
+                <div class="mentor-info">
+                    <p class="mentor-eyebrow">Primary Mentor</p>
+                    <h4>Dr. B. Daniel Lucas Jr., Pharm.D.</h4>
+                    <p class="mentor-role">CAMC Institute for Academic Medicine · West Virginia University</p>
+                    <p>The architect of this entire chapter. Dr. Lucas welcomed an unknown IMG from Pakistan into his research environment with a generosity of spirit that went far beyond professional obligation. His mentorship opened the door to FDA-regulated clinical research, academic pharmacology, and ultimately to peer-reviewed publication. A name I carry with enduring gratitude.</p>
+                </div>
+            </div>
+
+            <div class="mentor-card">
+                <img
+                    src="https://i.ibb.co/9kqgYVrs/53472.jpg"
+                    alt="Dr. Kristy Holmes Lucas"
+                    class="mentor-photo"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <div class="mentor-photo-placeholder" style="display:none;">
+                    <span class="initials">KL</span>
+                </div>
+                <div class="mentor-info">
+                    <p class="mentor-eyebrow">Academic Mentor</p>
+                    <h4>Dr. Kristy Holmes Lucas, Pharm.D.</h4>
+                    <p class="mentor-role">Clinical Pharmacology & Therapeutics · CAMC</p>
+                    <p>Dr. Kristy Lucas brought me into the rhythm of academic pharmacy — the journal clubs, the evidence appraisal sessions, the clinical pharmacology discussions that transformed how I read a research paper. When visa challenges arose, her written confirmation of my participation reflected a personal kindness I have never forgotten. A mentor in the truest sense.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- THE WORK -->
+    <div class="story-block reverse fade-up">
+        <div class="story-main">
+            <span class="section-label">Inside FDA-Regulated Research</span>
+            <h2 class="section-title">Learning How Evidence <em>Is Actually Made</em></h2>
+            <div class="section-rule"></div>
+            <p>
+                For a physician trained in Pakistan, reading about clinical trials in journals and watching them unfold in real time are two entirely different experiences. At CAMC, I had the second — and it permanently changed the first.
+            </p>
+            <p>
+                The institute was running multicenter clinical drug and device trials under FDA oversight. My participation covered the operational breadth of what research actually requires: literature review and protocol familiarisation, scientific data collection and documentation, patient screening processes, informed consent procedures, adverse event monitoring, and the regulatory reporting that keeps FDA-regulated research compliant. I watched — and contributed to — the full arc from research question to publishable finding.
+            </p>
+            <div class="pullquote">
+                <p>Reading about a clinical trial and being inside one are two entirely different things. At CAMC, I crossed that threshold — and what I found on the other side was a permanent shift in how I understand evidence, rigour, and the ethics of research.</p>
+            </div>
+            <p>
+                Equally formative were the pharmacy journal club meetings I attended through Dr. Kristy Lucas. These weekly sessions — focused on critical appraisal of medical literature, emerging drug therapies, and evidence-based clinical decision-making — gave me the analytical skills to read a paper and know not just what it says, but whether it should be believed. That skill has been indispensable in every clinical role since.
+            </p>
+        </div>
+        <div class="story-aside">
+            <div class="aside-card">
+                <p class="card-eyebrow">Research Exposure</p>
+                <h4>FDA-Regulated Trial Operations</h4>
+                <div class="divider"></div>
+                <p>Study protocols and patient screening</p>
+                <div class="divider"></div>
+                <p>Informed consent procedures and ethics</p>
+                <div class="divider"></div>
+                <p>Clinical data collection and documentation</p>
+                <div class="divider"></div>
+                <p>Adverse event reporting and safety monitoring</p>
+                <div class="divider"></div>
+                <p>Regulatory compliance — Good Clinical Practice (GCP)</p>
+                <div class="divider"></div>
+                <p>Multidisciplinary research team collaboration</p>
+                <div class="divider"></div>
+                <p>Medical manuscript preparation and publication</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHAT THE YEAR COVERED -->
+    <div class="feature-band fade-up">
+        <span class="section-label">The Full Scope of the Year</span>
+        <h2>Clinical Research, <em>From Every Angle</em></h2>
+        <p>
+            The CAMC year was not narrow. It covered the intellectual breadth of what it takes to produce credible medical evidence — from the mechanics of trial operations to the culture of academic critical thinking.
+        </p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="icon">🧪</span>
+                <h4>Drug & Device Trial Operations</h4>
+                <p>Direct exposure to multicenter FDA-regulated pharmaceutical and medical device trials — from protocol to patient to publication.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">📋</span>
+                <h4>GCP & Regulatory Standards</h4>
+                <p>Good Clinical Practice compliance, adverse event reporting, and the ethical framework that governs human subject research in the United States.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">📰</span>
+                <h4>Journal Club & Critical Appraisal</h4>
+                <p>Weekly pharmacy journal club meetings — learning to read, question, and evaluate medical literature with the rigour of academic pharmacology.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🤝</span>
+                <h4>Multidisciplinary Research Teams</h4>
+                <p>Working alongside investigators, pharmacists, research coordinators, and sponsors — understanding the human architecture that high-quality research requires.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">✍️</span>
+                <h4>Manuscript Preparation</h4>
+                <p>Contributing to scientific manuscripts from data to draft — gaining firsthand experience of how research findings are prepared for peer-reviewed submission.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">💊</span>
+                <h4>Clinical Pharmacology</h4>
+                <p>Immersion in clinical pharmacology and therapeutics through Dr. Kristy Lucas's teaching — bridging laboratory science and bedside decision-making.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PUBLICATION -->
+    <div class="publication-block fade-up">
+        <p class="pub-eyebrow">A Proud Milestone</p>
+        <h3>Published in the <em>American Journal of Cardiology</em></h3>
+        <p>
+            The culmination of the research work at CAMC was something I had not dared to fully anticipate when I arrived as a volunteer from Pakistan: my name associated with peer-reviewed scientific work published in American medical journals, including the <strong>American Journal of Cardiology</strong>.
+        </p>
+        <p>
+            For an International Medical Graduate working without a salary on a visitor visa, seeing a publication emerge from that year was not merely a professional milestone. It was proof — to myself as much as anyone — that the standards of evidence-based medicine are not geography-dependent. Rigour, curiosity, and careful work produce the same quality of science whether the researcher is from New York or Karachi.
+        </p>
+        <div class="journal-badge">
+            📄 American Journal of Cardiology &nbsp;·&nbsp; Peer-Reviewed Publication &nbsp;·&nbsp; CAMC / WVU Research
+        </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="skills-section fade-up">
+        <span class="section-label">What This Year Built</span>
+        <h2 class="section-title">Competencies That Have <em>Never Left</em></h2>
+        <div class="section-rule"></div>
+        <p style="font-size:1.02rem; color:var(--muted); line-height:1.85; max-width:720px;">
+            More than two decades later, the skills built at CAMC remain part of every clinical and research role undertaken since — from nephrology OPD to psychiatric outreach to community health data collection.
+        </p>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h4>Clinical Research Methodology</h4>
+                <p>Protocol design, participant screening, longitudinal data tracking, and the operational mechanics of running a clinical study from first patient to final analysis.</p>
+            </div>
+            <div class="skill-card">
+                <h4>FDA Trial Compliance & GCP</h4>
+                <p>Understanding of the regulatory framework governing human subject research — informed consent, adverse event reporting, data integrity, and sponsor obligations.</p>
+            </div>
+            <div class="skill-card">
+                <h4>Critical Appraisal of Literature</h4>
+                <p>The ability to read a medical paper and evaluate not just its conclusions but its methodology, its statistical approach, and the validity of its claims — a skill built in journal club.</p>
+            </div>
+            <div class="skill-card">
+                <h4>Scientific Writing & Publication</h4>
+                <p>Contributing to manuscripts from data to submission — understanding the structure, standards, and process of peer-reviewed medical publication.</p>
+            </div>
+            <div class="skill-card">
+                <h4>Clinical Pharmacology</h4>
+                <p>Evidence-based understanding of drug therapy, clinical trial interpretation, and the pharmacological reasoning that underpins rational prescribing.</p>
+            </div>
+            <div class="skill-card">
+                <h4>Cross-Cultural Research Adaptability</h4>
+                <p>The experience of operating at the highest research standards in an entirely unfamiliar system — and demonstrating that international training is not a limitation but a perspective.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEGACY -->
+    <div class="legacy-band fade-up">
+        <span class="section-label">Two Decades Later</span>
+        <h3>What West Virginia <em>Gave Me</em></h3>
+        <p>
+            Looking back more than twenty years later, this year was never really about a residency application. It was about something deeper — a shift in how I understand medicine, research, and the obligation of a physician to the evidence. The lessons absorbed at CAMC: <strong>scientific curiosity, critical thinking, ethical responsibility, and evidence-based practice</strong> — are not confined to that year. They show up in every patient encounter, every clinical audit, every lecture note curated for a younger colleague. Dr. Lucas opened a door. What came through it has never stopped arriving.
+        </p>
+    </div>
+
+    <!-- BRIDGE -->
+    <div class="bridge-band fade-up">
+        <span class="section-label">The Wider American Arc</span>
+        <h2 class="section-title">From West Virginia to <em>New York — and Home</em></h2>
+        <div class="section-rule"></div>
+        <p>
+            The CAMC chapter did not stand alone. It was part of a broader American arc that also included a Clinical Research Fellowship at <strong>NYU Medical Center's Aging and Dementia Research Center</strong> under Professor Barry Reisberg — where the neurocognitive science of Alzheimer's disease became the second pillar of my American research foundation.
+        </p>
+        <p>
+            Together, CAMC and NYU gave me something that neither posting could have provided alone: a dual grounding in the operational mechanics of FDA-regulated trials and the intellectual rigour of frontier academic research. That combination — regulatory discipline and scientific curiosity — came home to Pakistan with me, and has shaped every research-informed clinical role since.
+        </p>
+    </div>
+
+</div>
+
+<!-- PORTFOLIO NAV -->
+<div class="portfolio-nav">
+    <p class="nav-eyebrow">Professional Journey · Explore Other Chapters</p>
+    <h3>Continue Reading the Story</h3>
+    <p>Each chapter is part of a broader career built across specialties, institutions, and two continents.</p>
+    <div class="pill-links">
+        <a href="https://hamidfazal.github.io/" class="pill-link gold-fill">← Back to Portfolio</a>
+        <a href="https://hamidfazal.github.io/NYU/" class="pill-link outline">NYU — Dementia Research →</a>
+        <a href="https://hamidfazal.github.io/IBS/" class="pill-link outline">IBS Chapter →</a>
+        <a href="https://hamidfazal.github.io/BIDE/" class="pill-link outline">BIDE →</a>
+        <a href="https://hamidfazal.github.io/KEH/" class="pill-link outline">Karwan-e-Hayat →</a>
+        <a href="https://hamidfazal.github.io/icu/" class="pill-link outline">ICU — Jamal Noor →</a>
+        <a href="https://hamidfazal.github.io/SSWAB-Trust-Kidney-Care/" class="pill-link outline">SSWAB Kidney Care →</a>
+        <a href="https://hamidfazal.github.io/community-outreach-/" class="pill-link outline">Community Outreach →</a>
+        <a href="https://hamidfazal.github.io/new-dashboard" class="pill-link outline">Clinical Reference Library →</a>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Dr. Hamid Fazal · MBBS · ECFMG Certified · USMLE Steps 1–2–3 &nbsp;|&nbsp; <a href="https://hamidfazal.github.io">hamidfazal.github.io</a></p>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 80);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
